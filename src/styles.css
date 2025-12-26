@@ -1,0 +1,23 @@
+* {
+  font-size: 0.9rem;
+}
+
+
+.po-input:focus {
+  outline: none !important;
+}
+
+.po-combo-input:focus {
+  outline: none !important;
+}
+
+
+.po-rich-text-toolbar {
+  padding: 0px;
+  align-items: center !important;
+    padding-left: 10px !important;
+}
+
+.po-info-value {
+  min-height: 0 !important;
+}

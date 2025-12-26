@@ -1,0 +1,204 @@
+<po-page-edit p-title="Cadastro de Paciente" (p-save)="salvarCadastro()" [p-breadcrumb]="poPageBreadcrumb">
+  <form #dadosPacienteForm="ngForm">
+    <po-tabs class="po-md-12">
+      <po-tab class="po-md-12" p-label="Dados Paciente" [p-active]="true">
+        <div class="po-md-12 po-row">
+          <div class="po-row po-md-12 po-mt-2">
+            <po-input p-label="Código" class="po-md-12 po-lg-1" p-readonly="true" [(ngModel)]="dadosPaciente.codigo"
+              name="codigo"></po-input>
+            <po-input class="po-md-12 po-lg-8" p-label="Nome Completo" [(ngModel)]="dadosPaciente.nome_completo"
+              name="nome_completo"></po-input>
+            <po-datepicker class="po-md-12 po-lg-3" p-label="Data de Nascimento"
+              [(ngModel)]="dadosPaciente.data_nascimento" name="data_nascimento"></po-datepicker>
+          </div>
+          <div class="po-row po-md-12 po-mt-2">
+            <po-combo class="po-md-12 po-lg-2" p-clean="true" p-label="Gênero" [p-options]="poSelectGenero"
+              name="genero" [ngModel]="dadosPaciente.genero"></po-combo>
+            <po-combo class="po-md-12 po-lg-2" p-clean="true" p-label="Estado Civil" [p-options]="poSelectEstadoCivil"
+              name="estado_civil" [ngModel]="dadosPaciente.estado_civil"></po-combo>
+            <po-input class="po-md-12 po-lg-4" p-label="Nacionalidade" [(ngModel)]="dadosPaciente.nacionalidade"
+              name="nacionalidade"></po-input>
+            <po-input class="po-md-12 po-lg-4" p-label="Documento de Identidade" [(ngModel)]="dadosPaciente.cgc"
+              name="cgc"></po-input>
+          </div>
+          <div class="po-row po-md-12 po-mt-2">
+            <po-divider class="po-md-12"></po-divider>
+            <po-input p-label="CEP" class="po-md-12 po-lg-2" p-mask="99999-999" p-label="CEP"
+              [(ngModel)]="dadosPaciente.cep" name="cep"></po-input>
+            <po-input p-label="Endereço" class="po-md-12 po-lg-8" [(ngModel)]="dadosPaciente.endereco"
+              name="endereco"></po-input>
+            <po-input p-label="Número" class="po-md-12 po-lg-2" [(ngModel)]="dadosPaciente.numero"
+              name="numero"></po-input>
+            <po-input p-label="Bairro" class="po-md-12 po-lg-4" [(ngModel)]="dadosPaciente.bairro"
+              name="bairro"></po-input>
+            <po-input p-label="Cidade" class="po-md-12 po-lg-4" [(ngModel)]="dadosPaciente.cidade"
+              name="cidade"></po-input>
+            <po-input p-label="Estado" class="po-md-12 po-lg-4" [(ngModel)]="dadosPaciente.estado"
+              name="estado"></po-input>
+          </div>
+          <div class="po-row po-md-12 po-mt-2">
+            <po-divider class="po-md-12" p-label="Dados Contato Responsável"></po-divider>
+            <po-input p-label="Fixo" class="po-md-12 po-lg-3" [(ngModel)]="dadosPaciente.fixo" name="fixo"></po-input>
+            <po-input p-label="Celular" class="po-md-12 po-lg-3" [(ngModel)]="dadosPaciente.celular"
+              name="celular"></po-input>
+            <po-input p-label="WhatsApp" class="po-md-12 po-lg-3" [(ngModel)]="dadosPaciente.whatsapp"
+              name="whatsapp"></po-input>
+            <po-input p-label="E-mail" class="po-md-12 po-lg-3" [(ngModel)]="dadosPaciente.email"
+              name="email"></po-input>
+          </div>
+        </div>
+      </po-tab>
+      <po-tab p-label="Informações Médicas">
+        <div class="po-row po-md-12">
+          <div class="po-row po-md-12 po-mt-2">
+            <po-input class="po-md-12 po-lg-4" p-label="Plano de Cuidados Médicos"
+              [(ngModel)]="dadosPaciente.plano_cuidados_medicos" name="plano_cuidados_medicos"></po-input>
+            <po-input class="po-md-12 po-lg-4" p-label="Tratamentos Específicos (ex: quimioterapia)"
+              [(ngModel)]="dadosPaciente.tratamentos_especificos"
+              name="tratamtratamentos_especificosentosEspecificos"></po-input>
+            <po-input class="po-md-12 po-lg-4" p-label="Acompanhamento Médico Contínuo"
+              [(ngModel)]="dadosPaciente.acompanhamento_medico" name="acompanhamento_medico"></po-input>
+          </div>
+          <div class="po-row po-md-12 po-mt-2">
+            <po-input class="po-md-12 po-lg-6" p-label="Nome e Contato do Médico Responsável"
+              [(ngModel)]="dadosPaciente.medico_responsavel" name="medico_responsavel"></po-input>
+            <po-combo class="po-md-12 po-lg-6" p-label="Convênio Médico" [p-options]="poSelectConvenio" p-clean="true" [ngModel]="dadosPaciente.convenio_medico" name="convenio_medico"></po-combo>
+          </div>
+          <po-widget class="po-row po-md-12 po-mt-2" p-title="Condição de Saúde Atual">
+            <po-rich-text class="po-md-12" [p-height]="500" [(ngModel)]="dadosPaciente.condicao_saude_atual"
+              name="condicao_saude_atual"></po-rich-text>
+          </po-widget>
+          <po-widget class="po-row po-md-12 po-mt-2">
+            <po-tabs class="po-md-12">
+              <po-tab p-label="Histórico de Doenças" [p-active]="true">
+                <po-info class="po-md-12 po-lg-12" p-label="Histórico de Doenças"></po-info>
+                <po-rich-text class="po-md-12" [p-height]="500" [(ngModel)]="dadosPaciente.historico_doencas"
+                  name="historico_doencas"></po-rich-text>
+              </po-tab>
+              <po-tab p-label="Alergias">
+                <po-info class="po-md-12 po-lg-12" p-label="Alergias"></po-info>
+                <po-rich-text class="po-md-12" [p-height]="500" [(ngModel)]="dadosPaciente.alergias"
+                  name="alergias"></po-rich-text>
+              </po-tab>
+              <po-tab p-label="Medicamentos em Uso">
+                <po-info class="po-md-12 po-lg-12" p-label="Medicamentos em Uso"></po-info>
+                <po-rich-text class="po-md-12" [p-height]="500" [(ngModel)]="dadosPaciente.medicamentos_em_uso"
+                  name="medicamentos_em_uso"></po-rich-text>
+              </po-tab>
+              <po-tab p-label="Histórico de Cirurgias e Tratamentos">
+                <po-info class="po-md-12" p-label="Histórico de Cirurgias e Tratamentos"></po-info>
+                <po-rich-text class="po-md-12" [p-height]="500" [(ngModel)]="dadosPaciente.historico_cirurgias"
+                  name="historico_cirurgias"></po-rich-text>
+              </po-tab>
+              <po-tab p-label="Última Vacinação">
+                <po-info class="po-md-12" p-label="Última Vacinação"></po-info>
+                <po-rich-text class="po-md-12" [p-height]="500" [(ngModel)]="dadosPaciente.ultima_vacina"
+                  name="ultima_vacina"></po-rich-text>
+              </po-tab>
+              <po-tab p-label="Exames Médicos Recentes">
+                <po-info class="po-md-12" p-label="Exames Médicos Recentes"></po-info>
+                <po-rich-text class="po-md-12" [p-height]="500" [(ngModel)]="dadosPaciente.exames_recentes"
+                  name="exames_recentes"></po-rich-text>
+              </po-tab>
+              <po-tab p-label="Histórico de Internações">
+                <po-info class="po-md-12" p-label="Histórico de Internações"></po-info>
+                <po-rich-text class="po-md-12" [p-height]="500" [(ngModel)]="dadosPaciente.historico_internacao"
+                  name="historico_internacao"></po-rich-text>
+              </po-tab>
+            </po-tabs>
+          </po-widget>
+        </div>
+      </po-tab>
+      <po-tab p-label="Cuidados Especiais">
+        <div class="po-row po-md-12">
+          <div class="po-row po-md-12 po-mt-2">
+            <po-rich-text class="po-md-12 po-lg-12" p-label="Necessidades Nutricionais Especiais" [p-height]="500"
+              [(ngModel)]="dadosPaciente.necessidades_nutricionais" name="necessidades_nutricionais"></po-rich-text>
+
+          </div>
+          <po-divider class="po-md-12"></po-divider>
+          <div class="po-row po-md-12 po-mt-2">
+            <po-combo class="po-md-12 po-lg-12" p-label="Nível de Dependência para Atividades Diárias"
+            [p-options]="poSelectDependencia" [ngModel]="dadosPaciente.nivel_dependencia" p-clean="true"
+            name="nivel_dependencia"></po-combo>
+            <po-checkbox class="po-md-12 po-lg-6 po-mt-2" p-label="Necessidade de Fisioterapia"
+            [(ngModel)]="dadosPaciente.fisioterapia" name="fisioterapia"></po-checkbox>
+            <po-checkbox class="po-md-12 po-lg-6 po-mt-2" p-label="Uso de Equipamentos Auxiliares"
+            [(ngModel)]="dadosPaciente.equipamentos_auxiliares" name="equipamentos_auxiliares"></po-checkbox>
+            <po-checkbox class="po-md-12 po-lg-6 po-mt-2" p-label="Necessidade de Terapia Ocupacional"
+            [(ngModel)]="dadosPaciente.terapia_ocupacional" name="terapia_ocupacional"></po-checkbox>
+            <po-checkbox class="po-md-12 po-lg-6 po-mt-2" p-label="Necessidade de Ajuda para Locomoção"
+              [(ngModel)]="dadosPaciente.ajuda_locomocao" name="ajuda_locomocao"></po-checkbox>
+            <po-checkbox class="po-md-12 po-lg-6 po-mt-2" p-label="Uso de Fraldas ou Cuidadores Especiais"
+            [(ngModel)]="dadosPaciente.fraldas_cuidadores" name="fraldas_cuidadores"></po-checkbox>
+          </div>
+          <po-divider class="po-md-12"></po-divider>
+          <div class="po-md-12">
+            <po-rich-text
+              class="po-md-12"
+              p-label=" Outros"
+              [(ngModel)]="dadosPaciente.outras_dependencias"
+              name="outras_dependencias"
+              [p-height]="500"
+            ></po-rich-text>
+          </div>
+          <po-divider class="po-md-12"></po-divider>
+          <div class="po-row po-md-12 po-mt-2 po-mb-2">
+            <po-rich-text class="po-md-12 po-lg-12 po-mt-2"
+              p-label="Necessidades de Higiene e Cuidados Pessoais"
+              [(ngModel)]="dadosPaciente.cuidados_pessoais" name="cuidados_pessoais"
+              [p-height]="500"
+            ></po-rich-text>
+          </div>
+        </div>
+      </po-tab>
+      <po-tab p-label="Histórico Familiar">
+        <po-rich-text
+            class="po-md-12"
+            [p-height]="800"
+            [(ngModel)]="dadosPaciente.historico_familiar"
+            name="historico_familiar" ></po-rich-text>
+      </po-tab>
+      <po-tab p-label="Psicológicas e Comportamentais">
+        <div class="po-row po-md-12 po-mt-2">
+          <div class="po-md-12 po-row">
+            <po-checkbox class="po-md-12 po-lg-6" p-label="Comportamento Agressivo (se aplicável)"
+              [(ngModel)]="dadosPaciente.comportamento_agressivo" name="comportamento_agressivo"></po-checkbox>
+            <po-checkbox class="po-md-12 po-lg-6" p-label="Tratamento Psicológico Contínuo"
+              [(ngModel)]="dadosPaciente.tratamento_psicologico" name="tratamento_psicologico"></po-checkbox>
+          </div>
+          <po-divider class="po-md-12 po-mt-2"></po-divider>
+          <div class="po-row po-md-12 po-mt-2">
+            <po-input class="po-md-12 po-lg-6" p-label="Diagnóstico Psicológico"
+              [(ngModel)]="dadosPaciente.diagnostico_psicologico" name="diagnostico_psicologico"></po-input>
+            <po-input class="po-md-12 po-lg-6" p-label="Comportamento e Estados Emocionais"
+              [(ngModel)]="dadosPaciente.comportamento_emocional" name="comportamento_emocional"></po-input>
+            <po-rich-text class="po-md-12 po-lg-12" p-label="Preferências e Hábitos" [p-height]="500"
+              [(ngModel)]="dadosPaciente.preferencias_habitos" name="preferencias_habitos"></po-rich-text>
+          </div>
+        </div>
+      </po-tab>
+      <po-tab p-label="Informações Administrativas">
+        <div class="po-row po-md-12 po-mt-2">
+          <po-select p-label="Cadastro Ativo?" name="cadastro_ativo" class="po-md-12 po-lg-12"
+            [ngModel]="dadosPaciente.cadastro_ativo" p-clean="true" [p-options]="poSelectSimNao"></po-select>
+          <po-divider class="po-md-12"></po-divider>
+          <po-datepicker class="po-md-12 po-lg-6" p-label="Data de Admissão" [(ngModel)]="dadosPaciente.data_admissao"
+            name="data_admissao"></po-datepicker>
+          <po-datepicker class="po-md-12 po-lg-6" p-label="Data de Alta" [(ngModel)]="dadosPaciente.data_alta"
+            name="datadata_altaAlta"></po-datepicker>
+          <po-divider class="po-md-12"></po-divider>
+          <po-decimal class="po-md-12 po-lg-6" p-label="Informações sobre Pagamento" [p-decimals-length]="2"
+            [(ngModel)]="dadosPaciente.pagamento" name="pagamento"></po-decimal>
+          <po-datepicker class="po-md-12 po-lg-6" p-label="Data de Pagamento da Mensalidade"
+            [(ngModel)]="dadosPaciente.data_pagamento" name="data_pagamento"></po-datepicker>
+          <po-divider class="po-md-12"></po-divider>
+          <po-input class="po-md-12 po-lg-6" p-label="Nome do Responsável pelo Pagamento"
+            [(ngModel)]="dadosPaciente.responsavel_pagamento" name="responsavel_pagamento"></po-input>
+          <po-input class="po-md-12 po-lg-6" p-label="Documento" [(ngModel)]="dadosPaciente.documento_responsavel"
+            name="documento_responsavel"></po-input>
+        </div>
+      </po-tab>
+    </po-tabs>
+  </form>
+</po-page-edit>
